@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="l2bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1018"/>
+      <stop offset="100%" stop-color="#141C27"/>
+    </linearGradient>
+    <pattern id="l2grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 L0 0 0 40" fill="none" stroke="#1B2738" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#l2bg)"/>
+  <rect width="1280" height="720" fill="url(#l2grid)"/>
+  <!-- Dual Busbar Channels -->
+  <rect x="80" y="120" width="1120" height="210" rx="10" fill="#0D1520" stroke="#2B3B4E" stroke-width="2.5"/>
+  <rect x="80" y="390" width="1120" height="210" rx="10" fill="#0D1520" stroke="#2B3B4E" stroke-width="2.5"/>
+  <!-- Copper Bus Rails -->
+  <rect x="110" y="216" width="1060" height="18" fill="#78350F" opacity="0.45"/>
+  <rect x="110" y="486" width="1060" height="18" fill="#78350F" opacity="0.45"/>
+  <!-- Cross-over Bridge -->
+  <rect x="590" y="325" width="100" height="70" fill="#172231" stroke="#F59E0B" stroke-width="1.5" opacity="0.7"/>
+  <text x="112" y="152" font-family="JetBrains Mono, monospace" font-size="14" fill="#F59E0B" opacity="0.6">SECTOR 02 // DUAL-BUS RELAY</text>
+</svg>

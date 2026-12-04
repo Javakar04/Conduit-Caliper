@@ -1,0 +1,216 @@
+:root {
+  --bg-abyssal: #0b1017;
+  --bg-panel: #141c27;
+  --bg-gunmetal: #232f3e;
+  --border-steel: #38485c;
+  --text-primary: #e2e8f0;
+  --text-muted: #94a3b8;
+  --accent-amber: #f59e0b;
+  --accent-cyan: #00e5ff;
+  --accent-violet: #a855f7;
+  --status-pass: #10b981;
+  --status-fail: #ef4444;
+
+  --font-display: 'Orbitron', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Consolas', monospace;
+  --font-body: 'Inter', 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-abyssal);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+@keyframes plasmaPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.45));
+  }
+  50% {
+    filter: drop-shadow(0 0 16px rgba(0, 229, 255, 0.85));
+  }
+}
+
+@keyframes panelFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cc-shell {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px;
+  animation: panelFadeIn 280ms ease-out;
+}
+
+.cc-title-hero {
+  position: relative;
+  border: 1px solid var(--border-steel);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--bg-panel);
+  margin-bottom: 24px;
+}
+
+.cc-title-hero-bg {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  display: block;
+  opacity: 0.72;
+}
+
+.cc-title-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: radial-gradient(circle at center, rgba(11, 16, 23, 0.35), rgba(11, 16, 23, 0.86));
+  padding: 24px;
+}
+
+.cc-logo {
+  max-width: 520px;
+  width: 90%;
+  animation: plasmaPulse 2.6s ease-in-out infinite;
+}
+
+.cc-menu-bar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.cc-btn {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  padding: 10px 20px;
+  border-radius: 6px;
+  border: 1px solid var(--border-steel);
+  background: rgba(20, 28, 39, 0.92);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: transform 120ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.cc-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.25);
+}
+
+.cc-btn-primary {
+  background: linear-gradient(135deg, #d97706, #f59e0b);
+  color: #0b1017;
+  border-color: #fbbf24;
+  font-weight: 700;
+}
+
+.cc-section {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-steel);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.cc-section-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: 1.6px;
+  color: var(--accent-amber);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.cc-card {
+  background: var(--bg-abyssal);
+  border: 1px solid var(--border-steel);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cc-card img {
+  width: 100%;
+  height: 110px;
+  object-fit: contain;
+  background: #080c12;
+  border-radius: 6px;
+  padding: 6px;
+}
+
+.cc-card-title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-cyan);
+}
+
+.cc-card-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.cc-hud-preview {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  align-items: center;
+  background: #090e15;
+  border: 1px solid var(--accent-cyan);
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-family: var(--font-mono);
+}
+
+.cc-badge-pass {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: rgba(16, 185, 129, 0.16);
+  color: var(--status-pass);
+  border: 1px solid var(--status-pass);
+}
+
+.cc-badge-fail {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: rgba(239, 68, 68, 0.16);
+  color: var(--status-fail);
+  border: 1px solid var(--status-fail);
+}

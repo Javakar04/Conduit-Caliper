@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <pattern id="hazardStripe" width="24" height="24" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="12" height="24" fill="#F59E0B" opacity="0.22"/>
+      <rect x="12" width="12" height="24" fill="#0B1017" opacity="0.4"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="#0B0F16"/>
+  <!-- Heavy Shielded Bulkheads -->
+  <rect x="60" y="90" width="1160" height="540" rx="8" fill="#111824" stroke="#334155" stroke-width="4"/>
+  <rect x="60" y="90" width="1160" height="22" fill="url(#hazardStripe)"/>
+  <rect x="60" y="608" width="1160" height="22" fill="url(#hazardStripe)"/>
+  <!-- Shielded Corridor Guides -->
+  <rect x="140" y="180" width="1000" height="360" fill="#0A1018" stroke="#1E293B" stroke-width="2"/>
+  <text x="112" y="148" font-family="JetBrains Mono, monospace" font-size="14" fill="#FBBF24" opacity="0.7">SECTOR 04 // SHIELDED TRENCH</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="l1bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B111A"/>
+      <stop offset="50%" stop-color="#111B29"/>
+      <stop offset="100%" stop-color="#0B111A"/>
+    </linearGradient>
+    <pattern id="l1grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0 L0 0 0 32" fill="none" stroke="#182536" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#l1bg)"/>
+  <rect width="1280" height="720" fill="url(#l1grid)"/>
+  <!-- Trench Floor Bay -->
+  <rect x="80" y="140" width="1120" height="440" rx="12" fill="#0D1622" stroke="#243447" stroke-width="3"/>
+  <!-- Calibration Trench Stripes -->
+  <line x1="120" y1="360" x2="1160" y2="360" stroke="#1E3A5F" stroke-width="2" stroke-dasharray="12 8"/>
+  <rect x="100" y="160" width="1080" height="8" fill="#1A293B"/>
+  <rect x="100" y="552" width="1080" height="8" fill="#1A293B"/>
+  <!-- Sector Label -->
+  <text x="112" y="196" font-family="JetBrains Mono, monospace" font-size="14" fill="#38BDF8" opacity="0.55">SECTOR 01 // CALIBRATION TRENCH</text>
+</svg>

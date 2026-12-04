@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <radialGradient id="bgRadial" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#162232"/>
+      <stop offset="65%" stop-color="#0C131D"/>
+      <stop offset="100%" stop-color="#070B11"/>
+    </radialGradient>
+    <pattern id="blueprintGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1A2636" stroke-width="1"/>
+      <path d="M 8 0 L 8 40 M 0 8 L 40 8" fill="none" stroke="#111A26" stroke-width="0.5"/>
+    </pattern>
+    <linearGradient id="trenchGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00E5FF" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bgRadial)"/>
+  <rect width="1280" height="720" fill="url(#blueprintGrid)" opacity="0.75"/>
+
+  <!-- Trench Perspective Conduit Channels -->
+  <g opacity="0.5">
+    <rect x="0" y="160" width="1280" height="6" fill="url(#trenchGlow)"/>
+    <rect x="0" y="554" width="1280" height="6" fill="url(#trenchGlow)"/>
+    <line x1="0" y1="163" x2="1280" y2="163" stroke="#00E5FF" stroke-width="1.5" stroke-dasharray="18 10"/>
+    <line x1="0" y1="557" x2="1280" y2="557" stroke="#00E5FF" stroke-width="1.5" stroke-dasharray="18 10"/>
+  </g>
+
+  <!-- Substation Relay Silhouettes -->
+  <g fill="#0E1724" stroke="#1E2C3E" stroke-width="2">
+    <rect x="70" y="210" width="180" height="300" rx="8"/>
+    <rect x="1030" y="210" width="180" height="300" rx="8"/>
+  </g>
+
+  <!-- Busbar Copper Accents -->
+  <g fill="#F59E0B" opacity="0.22">
+    <rect x="92" y="240" width="16" height="240" rx="2"/>
+    <rect x="122" y="240" width="16" height="240" rx="2"/>
+    <rect x="1142" y="240" width="16" height="240" rx="2"/>
+    <rect x="1172" y="240" width="16" height="240" rx="2"/>
+  </g>
+
+  <!-- Calibration Scale Ruler Bottom -->
+  <g transform="translate(140, 665)" stroke="#334155" stroke-width="1.5">
+    <line x1="0" y1="0" x2="1000" y2="0"/>
+    <path d="M0 0 v-12 M100 0 v-12 M200 0 v-12 M300 0 v-12 M400 0 v-12 M500 0 v-16 M600 0 v-12 M700 0 v-12 M800 0 v-12 M900 0 v-12 M1000 0 v-12"/>
+  </g>
+</svg>

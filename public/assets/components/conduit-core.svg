@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <radialGradient id="coreFlux" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="40%" stop-color="#00E5FF"/>
+      <stop offset="80%" stop-color="#EF4444"/>
+      <stop offset="100%" stop-color="#7F1D1D"/>
+    </radialGradient>
+  </defs>
+  <!-- Gold Mainframe Containment Ring -->
+  <circle cx="60" cy="60" r="50" fill="#1A1218" stroke="#FBBF24" stroke-width="4"/>
+  <circle cx="60" cy="60" r="41" fill="none" stroke="#EF4444" stroke-width="2" stroke-dasharray="14 6"/>
+  <circle cx="60" cy="60" r="30" fill="url(#coreFlux)"/>
+  <!-- Precision Lock Notches -->
+  <rect x="56" y="6" width="8" height="10" fill="#FBBF24"/>
+  <rect x="56" y="104" width="8" height="10" fill="#FBBF24"/>
+  <rect x="6" y="56" width="10" height="8" fill="#FBBF24"/>
+  <rect x="104" y="56" width="10" height="8" fill="#FBBF24"/>
+</svg>

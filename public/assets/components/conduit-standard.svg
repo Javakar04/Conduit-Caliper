@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <radialGradient id="stdPlasma" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E0F7FA"/>
+      <stop offset="55%" stop-color="#00E5FF"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </radialGradient>
+  </defs>
+  <!-- Copper Outer Flange -->
+  <circle cx="60" cy="60" r="48" fill="#1E293B" stroke="#D97706" stroke-width="5"/>
+  <circle cx="60" cy="60" r="38" fill="#0B1017" stroke="#475569" stroke-width="2"/>
+  <!-- Plasma Core -->
+  <circle cx="60" cy="60" r="28" fill="url(#stdPlasma)"/>
+  <circle cx="60" cy="60" r="12" fill="#FFFFFF" opacity="0.7"/>
+  <!-- Flange Bolts -->
+  <circle cx="60" cy="18" r="3" fill="#94A3B8"/>
+  <circle cx="60" cy="102" r="3" fill="#94A3B8"/>
+  <circle cx="18" cy="60" r="3" fill="#94A3B8"/>
+  <circle cx="102" cy="60" r="3" fill="#94A3B8"/>
+</svg>

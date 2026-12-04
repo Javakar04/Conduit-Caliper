@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 56" width="440" height="56">
+  <defs>
+    <linearGradient id="beamSteel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="35%" stop-color="#94A3B8"/>
+      <stop offset="75%" stop-color="#64748B"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+  </defs>
+  <!-- Main Caliper Scale Beam -->
+  <rect x="4" y="10" width="424" height="36" rx="4" fill="url(#beamSteel)" stroke="#0F172A" stroke-width="2"/>
+  <!-- Engraved Guide Groove -->
+  <rect x="16" y="26" width="398" height="6" rx="2" fill="#1E293B" opacity="0.65"/>
+  <!-- Millimeter Scale Engraving -->
+  <g stroke="#0F172A" stroke-width="1.2">
+    <path d="M24 10 v10 M34 10 v6 M44 10 v6 M54 10 v6 M64 10 v6 M74 10 v12 M84 10 v6 M94 10 v6 M104 10 v6 M114 10 v6 M124 10 v14 M134 10 v6 M144 10 v6 M154 10 v6 M164 10 v6 M174 10 v12 M184 10 v6 M194 10 v6 M204 10 v6 M214 10 v6 M224 10 v14 M234 10 v6 M244 10 v6 M254 10 v6 M264 10 v6 M274 10 v12 M284 10 v6 M294 10 v6 M304 10 v6 M314 10 v6 M324 10 v14 M334 10 v6 M344 10 v6 M354 10 v6 M364 10 v6 M374 10 v12 M384 10 v6 M394 10 v6 M404 10 v6"/>
+  </g>
+  <!-- End Stop Cap -->
+  <rect x="422" y="8" width="12" height="40" rx="2" fill="#F59E0B" stroke="#0F172A" stroke-width="1.5"/>
+</svg>

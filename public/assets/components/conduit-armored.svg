@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <radialGradient id="armPlasma" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="55%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </radialGradient>
+  </defs>
+  <!-- Octagonal Titanium Armor Shell -->
+  <polygon points="40,10 80,10 110,40 110,80 80,110 40,110 10,80 10,40" fill="#1E293B" stroke="#64748B" stroke-width="4"/>
+  <circle cx="60" cy="60" r="36" fill="#0B1017" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="10 4"/>
+  <circle cx="60" cy="60" r="24" fill="url(#armPlasma)"/>
+  <!-- Armor Ribs -->
+  <line x1="60" y1="10" x2="60" y2="26" stroke="#94A3B8" stroke-width="4"/>
+  <line x1="60" y1="94" x2="60" y2="110" stroke="#94A3B8" stroke-width="4"/>
+  <line x1="10" y1="60" x2="26" y2="60" stroke="#94A3B8" stroke-width="4"/>
+  <line x1="94" y1="60" x2="110" y2="60" stroke="#94A3B8" stroke-width="4"/>
+</svg>
