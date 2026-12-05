@@ -16,6 +16,8 @@ export type ConduitState =
   | 'OVERLOADED'
   | 'LEAKING';
 
+export type ConduitPolarity = 'POSITIVE' | 'NEGATIVE';
+
 export interface ConduitConfig {
   id: string;
   variant: ConduitVariant;
@@ -25,6 +27,7 @@ export interface ConduitConfig {
   spawnY?: number;
   baseDiameterMm: number;
   toleranceMm: number;
+  polarity?: ConduitPolarity;
   harmonicAmplitudeMm?: number;
   harmonicFrequencyHz?: number;
   harmonicPhase?: number;
@@ -41,6 +44,7 @@ export class PlasmaConduit {
   readonly spawnY: number;
   readonly baseDiameterMm: number;
   readonly toleranceMm: number;
+  readonly polarity?: ConduitPolarity;
   readonly harmonicAmplitudeMm: number;
   readonly harmonicFrequencyHz: number;
   readonly harmonicPhase: number;
@@ -59,6 +63,7 @@ export class PlasmaConduit {
     this.y = this.spawnY;
     this.baseDiameterMm = config.baseDiameterMm;
     this.toleranceMm = config.toleranceMm;
+    this.polarity = config.polarity;
     this.harmonicAmplitudeMm = config.harmonicAmplitudeMm ?? 0;
     this.harmonicFrequencyHz = config.harmonicFrequencyHz ?? 0;
     this.harmonicPhase = config.harmonicPhase ?? 0;
@@ -135,6 +140,49 @@ export class PlasmaConduit {
       ctx.fill();
     }
 
+    // Polarity Halo & Symbol Badge (never color alone)
+    if (this.polarity) {
+      const isPos = this.polarity === 'POSITIVE';
+      const polColor = isPos ? '#00E5FF' : '#C084FC';
+      const polSymbol = isPos ? '+' : '−';
+      const polTag = isPos ? 'POS (+)' : 'NEG (-)';
+      const pulse = 0.5 + 0.5 * Math.sin(this.elapsed * (isPos ? 5 : 3.5));
+
+      ctx.strokeStyle = polColor;
+      ctx.lineWidth = 2.5;
+      ctx.globalAlpha = 0.45 + pulse * 0.45;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, r + 9, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      // Top polarity badge
+      const badgeW = 68;
+      const badgeH = 20;
+      const badgeX = this.x - badgeW / 2;
+      const badgeY = this.y - r - 30;
+      ctx.fillStyle = 'rgba(11, 16, 23, 0.94)';
+      ctx.strokeStyle = polColor;
+      ctx.lineWidth = 1.5;
+      ctx.fillRect(badgeX, badgeY, badgeW, badgeH);
+      ctx.strokeRect(badgeX, badgeY, badgeW, badgeH);
+
+      ctx.fillStyle = polColor;
+      ctx.font = '700 11px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(polTag, this.x, badgeY + badgeH / 2);
+
+      // Center symbol overlay
+      ctx.fillStyle = '#0B1017';
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, 12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = polColor;
+      ctx.font = '800 18px "JetBrains Mono", monospace';
+      ctx.fillText(polSymbol, this.x, this.y + 1);
+    }
+
     // State overlays
     if (this.state === 'LEAKING' && leakImg && leakImg.naturalWidth > 0) {
       const fxSize = size * 1.6;
@@ -150,15 +198,25 @@ export class PlasmaConduit {
       ctx.stroke();
     }
 
-    // Diameter label below conduit
-    ctx.fillStyle = '#94A3B8';
+    // Diameter label below conduit with solid pill backdrop (prevents crosshair overlap)
+    const labelText = `Ø ${this.currentDiameterMm.toFixed(2)} mm (±${this.toleranceMm.toFixed(2)})`;
     ctx.font = '600 12px "JetBrains Mono", monospace';
+    const textWidth = ctx.measureText(labelText).width;
+    const pillW = textWidth + 16;
+    const pillH = 20;
+    const pillX = this.x - pillW / 2;
+    const pillY = this.y + r + 10;
+
+    ctx.fillStyle = 'rgba(11, 16, 23, 0.92)';
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 1;
+    ctx.fillRect(pillX, pillY, pillW, pillH);
+    ctx.strokeRect(pillX, pillY, pillW, pillH);
+
+    ctx.fillStyle = '#CBD5E1';
     ctx.textAlign = 'center';
-    ctx.fillText(
-      `Ø ${this.currentDiameterMm.toFixed(2)} mm (±${this.toleranceMm.toFixed(2)})`,
-      this.x,
-      this.y + r + 22
-    );
+    ctx.textBaseline = 'middle';
+    ctx.fillText(labelText, this.x, pillY + pillH / 2);
 
     ctx.restore();
   }

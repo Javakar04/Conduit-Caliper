@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "test": "node --test tests/engine.test.ts tests/level1.test.ts"
+    "test": "node --test tests/engine.test.ts tests/level1.test.ts tests/level2.test.ts tests/level3.test.ts tests/level4.test.ts tests/level5.test.ts tests/qa.test.ts"
   },
   "devDependencies": {
     "typescript": "^5.6.2",

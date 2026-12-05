@@ -75,7 +75,7 @@ export class GameEngine {
   private activeIndex = 0;
   private accuracyHistory: number[] = [];
   private lastResult: MeasurementResult | null = null;
-  private feedbackMessage = 'Align jaws over the plasma conduit and press SPACE to lock.';
+  feedbackMessage = 'Align jaws over the plasma conduit and press SPACE to lock.';
   private hazardCooldown = 0;
   private transitionTimer = 0;
   private readonly baseConfig: EngineConfig;

@@ -15,6 +15,16 @@ export const LEVEL_1_CALIBRATION_CHAMBER: LevelDefinition = {
   maxDiameterMm: 34.0,
   seed: 511,
   hasTutorial: true,
+  briefing: {
+    title: 'SECTOR 01 BRIEFING // CALIBRATION CHAMBER',
+    summary:
+      'Calibrate 5 incoming plasma conduits using the vernier caliper assembly to restore Sector 01 relay throughput.',
+    stages: [
+      'OBJECTIVE: Calibrate 5/5 conduits within permitted tolerances (±0.50 to ±0.35 mm).',
+      'CONTROLS: Move (WASD / Arrows / Drag) | Jaws (Q/E or Wheel, Shift=0.05 mm) | Lock (Space).',
+      'COMPLETION: Route all 5 conduits to the Verified Relay Bay before attempts run out.',
+    ],
+  },
   workstationPos: { x: 560, y: 360 },
   conveyorStartX: 140,
   walls: [],

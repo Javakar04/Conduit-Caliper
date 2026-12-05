@@ -1,4 +1,10 @@
-import type { ConduitVariant } from '../entities/PlasmaConduit.ts';
+import type { ConduitPolarity, ConduitVariant } from '../entities/PlasmaConduit.ts';
+import type { FogConfig } from '../effects/DriftingFogSystem.ts';
+import type {
+  MovementPattern,
+  MovingAssemblyConfig,
+} from '../effects/MovingPlatformSystem.ts';
+import type { SurgeZoneConfig } from '../effects/VoltageSurgeSystem.ts';
 import type { Circle, Rect } from '../physics/Collision.ts';
 
 export interface SortingBay {
@@ -14,8 +20,19 @@ export interface SortingBay {
 export interface LevelConduitSpec {
   variant: ConduitVariant;
   toleranceMm: number;
+  stageNumber?: 1 | 2 | 3 | 4 | 5;
+  stageTitle?: string;
+  polarity?: ConduitPolarity;
+  platformSpeedPx?: number;
+  movementPattern?: MovementPattern;
   harmonicAmplitudeMm?: number;
   harmonicFrequencyHz?: number;
+}
+
+export interface MissionBriefing {
+  title: string;
+  summary: string;
+  stages: string[];
 }
 
 export interface LevelDefinition {
@@ -37,6 +54,12 @@ export interface LevelDefinition {
   conveyorStartX: number;
   walls: Rect[];
   hazards: Circle[];
+  surgeZones?: SurgeZoneConfig[];
+  fog?: FogConfig;
+  polarityMode?: boolean;
+  movingAssembly?: MovingAssemblyConfig;
+  finalReactorMode?: boolean;
+  briefing?: MissionBriefing;
   sortingBays: {
     pass: SortingBay;
     reject: SortingBay;

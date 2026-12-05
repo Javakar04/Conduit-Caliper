@@ -1,0 +1,61 @@
+import type { LevelDefinition } from './types.ts';
+
+export const LEVEL_3_POLARITY_SHIFT: LevelDefinition = {
+  id: 3,
+  code: 'SECTOR 03',
+  name: 'POLARITY SHIFT',
+  subtitle: 'Polarity Relay Facility — Width Calibration & (+) / (-) Relay Routing',
+  backgroundAssetId: 'bgLevel3',
+  requiredPassCount: 6,
+  totalWaveCount: 6,
+  leastCountMm: 0.05,
+  baseToleranceMm: 0.3,
+  maxAttempts: 4,
+  minDiameterMm: 14.0,
+  maxDiameterMm: 38.0,
+  seed: 3033,
+  hasTutorial: false,
+  polarityMode: true,
+  briefing: {
+    title: 'SECTOR 03 BRIEFING // POLARITY SHIFT',
+    summary:
+      'Calibrate conduit diameters AND route each component to its matching POSITIVE (+) or NEGATIVE (-) relay.',
+    stages: [
+      'CHALLENGE: Both measured width AND selected polarity must match to pass.',
+      'CONTROLS: Press 1 / + POS or 2 / - NEG before locking with SPACE.',
+      'COMPLETION: Route all 6 conduits accurately to activate the Sector 03 relay.',
+    ],
+  },
+  workstationPos: { x: 560, y: 360 },
+  conveyorStartX: 140,
+  walls: [],
+  hazards: [],
+  sortingBays: {
+    pass: {
+      id: 'PASS',
+      label: 'POSITIVE RELAY (+)',
+      x: 960,
+      y: 170,
+      width: 220,
+      height: 140,
+      color: '#00E5FF',
+    },
+    reject: {
+      id: 'REJECT',
+      label: 'NEGATIVE RELAY (-)',
+      x: 960,
+      y: 410,
+      width: 220,
+      height: 140,
+      color: '#C084FC',
+    },
+  },
+  conduitSpecs: [
+    { variant: 'standard', toleranceMm: 0.3, polarity: 'POSITIVE' },
+    { variant: 'harmonic', toleranceMm: 0.25, polarity: 'NEGATIVE' },
+    { variant: 'cryo', toleranceMm: 0.25, polarity: 'POSITIVE' },
+    { variant: 'armored', toleranceMm: 0.25, polarity: 'NEGATIVE' },
+    { variant: 'relay', toleranceMm: 0.2, polarity: 'POSITIVE' },
+    { variant: 'core', toleranceMm: 0.2, polarity: 'NEGATIVE' },
+  ],
+};

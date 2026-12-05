@@ -1,0 +1,111 @@
+import type { LevelDefinition } from './types.ts';
+
+export const LEVEL_5_FINAL_RELAY: LevelDefinition = {
+  id: 5,
+  code: 'SECTOR 05',
+  name: 'FINAL RELAY PROTOCOL',
+  subtitle: 'Central Plasma Reactor — 5-Stage Master Stabilization Sequence',
+  backgroundAssetId: 'bgLevel5',
+  requiredPassCount: 10,
+  totalWaveCount: 10,
+  leastCountMm: 0.05,
+  baseToleranceMm: 0.25,
+  maxAttempts: 5,
+  minDiameterMm: 14.0,
+  maxDiameterMm: 38.0,
+  seed: 5055,
+  hasTutorial: false,
+  finalReactorMode: true,
+  briefing: {
+    title: 'FINAL MISSION BRIEFING // CENTRAL REACTOR',
+    summary:
+      'The central reactor has become unstable. Four sectors have been restored, but the main relay remains offline. Complete the five-stage calibration protocol to restore the reactor.',
+    stages: [
+      'STAGE 1 — PRECISION CALIBRATION: Match tight conduit tolerances (±0.20 / ±0.15 mm).',
+      'STAGE 2 — SURGE CONTROL: Avoid energized busbar surges using warning cues.',
+      'STAGE 3 — FOG NAVIGATION: Calibrate accurately through drifting reactor fog.',
+      'STAGE 4 — POLARITY ROUTING: Match width AND route (+) / (-) relays [1 / 2].',
+      'STAGE 5 — FINAL ASSEMBLY: Lock moving conduits inside the gantry window.',
+    ],
+  },
+  workstationPos: { x: 560, y: 360 },
+  conveyorStartX: 140,
+  walls: [],
+  hazards: [],
+  surgeZones: [
+    {
+      id: 'reactor-upper-surge',
+      label: 'UPPER REACTOR BUS',
+      zone: { x: 240, y: 132, width: 640, height: 70 },
+      idleDuration: 4.2,
+      warningDuration: 1.5,
+      activeDuration: 1.5,
+      initialOffset: 0,
+    },
+    {
+      id: 'reactor-lower-surge',
+      label: 'LOWER REACTOR BUS',
+      zone: { x: 240, y: 518, width: 640, height: 70 },
+      idleDuration: 4.2,
+      warningDuration: 1.5,
+      activeDuration: 1.5,
+      initialOffset: 3.1,
+    },
+  ],
+  fog: {
+    enabled: true,
+    minDensity: 0.16,
+    maxDensity: 0.58,
+    cycleHz: 0.12,
+    driftSpeedPx: 28,
+  },
+  polarityMode: true,
+  movingAssembly: {
+    enabled: true,
+    minX: 300,
+    maxX: 820,
+    y: 360,
+    platformWidth: 128,
+    platformHeight: 22,
+    windowMinX: 430,
+    windowMaxX: 690,
+    baseSpeedPx: 110,
+  },
+  sortingBays: {
+    pass: {
+      id: 'PASS',
+      label: 'REACTOR RELAY (+)',
+      x: 960,
+      y: 170,
+      width: 220,
+      height: 140,
+      color: '#10B981',
+    },
+    reject: {
+      id: 'REJECT',
+      label: 'REACTOR RELAY (-)',
+      x: 960,
+      y: 410,
+      width: 220,
+      height: 140,
+      color: '#C084FC',
+    },
+  },
+  conduitSpecs: [
+    // Stage 1: Precision Calibration
+    { stageNumber: 1, stageTitle: 'STAGE 1 // PRECISION CALIBRATION', variant: 'standard', toleranceMm: 0.2 },
+    { stageNumber: 1, stageTitle: 'STAGE 1 // PRECISION CALIBRATION', variant: 'armored', toleranceMm: 0.15 },
+    // Stage 2: Surge Control
+    { stageNumber: 2, stageTitle: 'STAGE 2 // SURGE CONTROL', variant: 'core', toleranceMm: 0.2 },
+    { stageNumber: 2, stageTitle: 'STAGE 2 // SURGE CONTROL', variant: 'relay', toleranceMm: 0.2 },
+    // Stage 3: Fog Navigation
+    { stageNumber: 3, stageTitle: 'STAGE 3 // FOG NAVIGATION', variant: 'cryo', toleranceMm: 0.2 },
+    { stageNumber: 3, stageTitle: 'STAGE 3 // FOG NAVIGATION', variant: 'harmonic', toleranceMm: 0.2, harmonicAmplitudeMm: 0.5, harmonicFrequencyHz: 0.25 },
+    // Stage 4: Polarity Routing
+    { stageNumber: 4, stageTitle: 'STAGE 4 // POLARITY ROUTING', variant: 'standard', toleranceMm: 0.2, polarity: 'POSITIVE' },
+    { stageNumber: 4, stageTitle: 'STAGE 4 // POLARITY ROUTING', variant: 'harmonic', toleranceMm: 0.2, polarity: 'NEGATIVE' },
+    // Stage 5: Final Assembly
+    { stageNumber: 5, stageTitle: 'STAGE 5 // FINAL ASSEMBLY', variant: 'core', toleranceMm: 0.2, platformSpeedPx: 105, movementPattern: 'LINEAR' },
+    { stageNumber: 5, stageTitle: 'STAGE 5 // FINAL ASSEMBLY', variant: 'core', toleranceMm: 0.15, platformSpeedPx: 125, movementPattern: 'PULSE_STEP' },
+  ],
+};

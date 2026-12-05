@@ -7,6 +7,7 @@ export interface InputActions {
   onLockAndMeasure: () => void;
   onTogglePause: () => void;
   onRestart: () => void;
+  onSelectPolarity?: (polarity: 'POSITIVE' | 'NEGATIVE') => void;
 }
 
 export class InputController {
@@ -78,6 +79,10 @@ export class InputController {
       this.actions.onAdjustAperture(e.shiftKey ? -this.caliper.leastCountMm : -0.25);
     } else if (code === 'KeyE' || code === 'BracketRight') {
       this.actions.onAdjustAperture(e.shiftKey ? this.caliper.leastCountMm : 0.25);
+    } else if (code === 'Digit1' || code === 'Numpad1') {
+      this.actions.onSelectPolarity?.('POSITIVE');
+    } else if (code === 'Digit2' || code === 'Numpad2') {
+      this.actions.onSelectPolarity?.('NEGATIVE');
     }
   };
 
